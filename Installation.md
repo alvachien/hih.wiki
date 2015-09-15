@@ -1,6 +1,23 @@
-To install HIH, you need a HTTP/HTTPS server with database installed.
+# Overview
+To install HIH, you need a HTTP/HTTPS server with database installed. Your HTTP/HTTPS service need PHP enabled. It's also possible to have two severs for HTTP and database installed separately.
 
-1. Step 1. create a database;
-1. Step 2. Run the SQL script;
-1. Step 3. Change the config.php;
-1. Step 4. Setup the www root folder;
+***
+
+The recommendation here is, Apache HTTP server, PHP and MySql (or MariaDB); 
+
+***
+
+# Detail installation steps
+* Step 1. create a database on the database server;
+* Step 2. Run the SQL script -DBPrepation.sql- under Sqls folder. Due to the fact that the SQL script write for MySql/MariaDB, some modifications are required for other database.
+* Step 3. Setup the www folder, and copy the files
+* Step 4. Change the config.php under scripts folder.
+`// 1. MySql part`
+`// 1.1 Database connection part -- need change when setup the website`
+`define('MySqlHost', 'localhost', false);`
+`define('MySqlUser', 'user', false);`
+`define('MySqlPwd', 'password', false);`
+`define('MySqlDB', 'hihdatabase', false);`
+* Step 5. Use the browser to launch the index.html;
+
+# Enjoy the journey of using HIH.
