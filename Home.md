@@ -8,5 +8,6 @@ Please read through the Installation: https://github.com/alvachien/hih/wiki/Inst
 ### Specification
 
 ### Design
+Please read through the Design, especially the key decision on the Design part: https://github.com/alvachien/hih/wiki/Design
 
 ### Others
