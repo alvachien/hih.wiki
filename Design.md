@@ -1,9 +1,42 @@
 # Design Overview
-In a nutshell, it's a C/S application.
+In a nutshell, HIH a C/S application.
+In the client side, HIH built on the Angular JS framework, with more than 30 views;
+In the sever side, HIH built with the pure PHP with MySQL supporting, no framework is using.
 
+HIH follows the principle that "As Simple As Possible", then HIH splits the Client and Server side like RESTful though there are lots of difference actually. 
+
+
+***
 
 # Key Design
-## Buffer in Client
+## Communication between Client and Server
+As learned from RESTful framework, HIH also try best to keep the Client side and Server side independent. 
+The communication between Client and Server is via a simple file: hihsrv.php.
+There is a mandatory field must be provided: objecttype.
+
+The client part code looks like (in JavaScript):
+`$http.post('script/hihsrv.php',
+{ objecttype: 'GETFINANCEDOCUMENTITEMLIST_BYDOC', docid: docid})
+.then(function() { ... } )`
+
+The server part will distinguish the operations by the objecttype accordingly.
+
+## Session
+The PHP session was enabled in HIH.
+The session holds the current logon user information. Anonymous access (the access without necessary information in PHP session) will be rejected by server side by thrown errors.
+
+## Lock mechanism
+The Lock mechanism is using the MySQL the row locking. And it is the Optimistic Locking actually.
+
+## Authorizations
+Currently all registered users own the same authorities.
+The detail design on authorization profile is a To-Do.
+
+## Performance
+As HIH designed for home-wide usage, the performance will not be a bottleneck.
+Anyhow, the max connection number has been set to 10. It shall be enough for more than 100 live users. The Buffer mechanism also introduced in Client part for performance point of view.
+
+## Buffer in Client side
 To increase the performance, there is a buffer mechanism introduced in the Client side. That means, the Client will not trigger a DB selection each time.
 
 ### Where is storage of the buffer?
@@ -13,10 +46,12 @@ There are two scenarios will trigger a real backend data exchange:
 - Edit an object will force a reloading of the data to avoid the dirty data; This scenario was performed automatically.
 - Refresh on List View will trigger a backend data exchange manually.
 
-## Lock mechanism
-The Lock mechanism is using the MySQL the row locking. And it is the Optimistic Locking actually.
+## Redirection in Client side
+It is impossible to go to a specified URL directly. There will be redirection in client side which leads to the login page. 
 
 ## Others?
+
+***
 
 # Decision List in Scope/Design/Development phrase
 - 2015.7.1, Switch from native BootStrap CSS to component UI Bootstrap;
