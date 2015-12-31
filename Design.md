@@ -12,12 +12,16 @@ HIH follows the principle that "As Simple As Possible", then HIH splits the Clie
 ## Communication between Client and Server
 As learned from RESTful framework, HIH also try best to keep the Client side and Server side independent. 
 The communication between Client and Server is via a simple file: hihsrv.php.
+The communication format is JSON, it's the only format.
 There is a mandatory field must be provided: objecttype.
 
 The client part code looks like (in JavaScript):
-`$http.post('script/hihsrv.php',
-{ objecttype: 'GETFINANCEDOCUMENTITEMLIST_BYDOC', docid: docid})
-.then(function() { ... } )`
+
+`$http.post('script/hihsrv.php',`
+
+`{ objecttype: 'GETFINANCEDOCUMENTITEMLIST_BYDOC', docid: docid})`
+
+`.then(function() { ... } )`
 
 The server part will distinguish the operations by the objecttype accordingly.
 
@@ -49,6 +53,75 @@ There are two scenarios will trigger a real backend data exchange:
 ## Redirection in Client side
 It is impossible to go to a specified URL directly. There will be redirection in client side which leads to the login page. 
 
+## Model concept in Client side (via JavaScript)
+### Base Model
+The base model defines the core properties which will inherited by other models.
+In HIH, the core properties defined as following:
+`hih.Model = function() {`
+
+`   this.CreatedAt = new Date();`
+
+`   this.CreatedBy = {};`
+
+`};`
+
+Besides the properties, there are also several methods defined also on base model's prototype:
+
+`hih.Model.prototype.setContent = function(objJSON) {`
+
+`// Method: Translate the fields from server side to client side (properties inside current instance). `
+
+`// Parameter: objJSON is JSON formatted object.`
+
+`// Return: None.`
+
+`};`
+
+`hih.Model.prototype.Verify = function ($translate) {`
+
+`// Method: Verify the content in Client part; `
+
+`// Parameter: $translate is an optional parameter which only used for translation purpose;`
+
+`// Return: Returns an array of error strings;`
+
+`};`
+
+`hih.Model.prototype.ToJSONObject = function() {`
+
+`// Method: Translate the current object to a simplified JSON object by removing the runtime information`
+
+`// Parameter: None.`
+
+`// Return: An object;`
+
+`};`
+
+`hih.Model.prototype.ToJSON = function() {`
+
+`// Method: Translate the current object to JSON based string, for the communication purpose.`
+
+`// Parameters: None.`
+
+`// Return: A JSON-formatted string.`
+
+`    var forJSON = this.ToJSONObject();`
+
+`    if (forJSON) {`
+
+`        return JSON && JSON.stringify(forJSON) || $.toJSON(forJSON);`
+
+`    }`
+
+`    return JSON && JSON.stringify(this) || $.toJSON(this);`
+
+`};`
+
+### CRUD support
+
+### Message handling
+
+### Edit list
 ## Others?
 
 ***
