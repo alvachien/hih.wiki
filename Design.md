@@ -2,7 +2,23 @@
 In a nutshell, it's a C/S application.
 
 
-# Key Directions/Decisions in Scope/Design/Development phrase
+# Key Design
+## Buffer in Client
+To increase the performance, there is a buffer mechanism introduced in the Client side. That means, the Client will not trigger a DB selection each time.
+
+### Where is storage of the buffer?
+To keep as simple as possible, the buffer is stored in the root Scope. 
+### When will trigger a backend data loading (or DB selection) then?
+There are two scenarios will trigger a real backend data exchange:
+- Edit an object will force a reloading of the data to avoid the dirty data; This scenario was performed automatically.
+- Refresh on List View will trigger a backend data exchange manually.
+
+## Lock mechanism
+The Lock mechanism is using the MySQL the row locking. And it is the Optimistic Locking actually.
+
+## Others?
+
+# Decision List in Scope/Design/Development phrase
 - 2015.7.1, Switch from native BootStrap CSS to component UI Bootstrap;
 - 2015.7.2, Switch from Baidu CDN to Bootcss CDN, because of the number of the components included;
 - 2015.7.15, Switch from Modal dialog to Sweet Alert. The dialog in HIH only for Message/Warn/Error; 
